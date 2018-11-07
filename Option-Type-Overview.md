@@ -22,13 +22,17 @@ Some is the function that will be executed if the option has a value, and none i
 It looks like this:
 
 `option.Match(`
+
     `some: x => DoSomethingWithTheValue(x),`
+
     `none: () => SignalThatAValueIsMissing());`
 
 `// Or the generic version`
 
 `option.Match<T>(`
+
     `some: x => DoSomethingWithTheValueAndReturnT(x),`
+
     `none: () => SignalThatAValueIsMissingAndReturnT());`
 
 This forces you to handle both situations (when a value is present and when not) and avoid corrupt data.
@@ -36,4 +40,5 @@ This forces you to handle both situations (when a value is present and when not)
 ASP.NET controller example:
 
 `public IActionResult Get(int personId) =>`
+
     `GetPerson(personId).Match<IActionResult>(Ok, NotFound); // Taking advantage of method groups`
