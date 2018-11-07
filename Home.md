@@ -1,1 +1,1 @@
-Welcome to the JJ-Online-Store wiki!
+# Welcome to the JJ Online Store wiki!
