@@ -1,9 +1,11 @@
 An option type or maybe type is a polymorphic type that represents an encapsulation of an optional value; e.g., it is used as the return type of functions which may or may not return a meaningful value when they are applied.
+
 The Option (or Maybe) type has been around for quite some time now and it enables languages like Haskell and Standard ML to completely scratch off the null value. An Option can either have a value or be None.
 Implementation for C# is called Optional which you can find on GitHub or as a NuGet package.
 
 Example:
-Option<Person> GetPerson(int id);
+
+`Option<Person> GetPerson(int id);`
 
 What does this definition tell us?
 
@@ -19,19 +21,19 @@ Some is the function that will be executed if the option has a value, and none i
 
 It looks like this:
 
-option.Match(
-    some: x => DoSomethingWithTheValue(x),
-    none: () => SignalThatAValueIsMissing());
+`option.Match(`
+    `some: x => DoSomethingWithTheValue(x),`
+    `none: () => SignalThatAValueIsMissing());`
 
-// Or the generic version
+`// Or the generic version`
 
-option.Match<T>(
-    some: x => DoSomethingWithTheValueAndReturnT(x),
-    none: () => SignalThatAValueIsMissingAndReturnT());
+`option.Match<T>(`
+    `some: x => DoSomethingWithTheValueAndReturnT(x),`
+    `none: () => SignalThatAValueIsMissingAndReturnT());`
 
 This forces you to handle both situations (when a value is present and when not) and avoid corrupt data.
 
 ASP.NET controller example:
 
-public IActionResult Get(int personId) =>
-    GetPerson(personId).Match<IActionResult>(Ok, NotFound); // Taking advantage of method groups
+`public IActionResult Get(int personId) =>`
+    `GetPerson(personId).Match<IActionResult>(Ok, NotFound); // Taking advantage of method groups`
