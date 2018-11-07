@@ -20,20 +20,15 @@ Match takes two parameters – some and none.
 Some is the function that will be executed if the option has a value, and none is an action that will be executed when it does not.
 
 It looks like this:
+`option.Match(
+    some: x => DoSomethingWithTheValue(x),
+    none: () => SignalThatAValueIsMissing());
 
-`option.Match(`
+// Or the generic version
 
-    `some: x => DoSomethingWithTheValue(x),`
-
-    `none: () => SignalThatAValueIsMissing());`
-
-`// Or the generic version`
-
-`option.Match<T>(`
-
-    `some: x => DoSomethingWithTheValueAndReturnT(x),`
-
-    `none: () => SignalThatAValueIsMissingAndReturnT());`
+option.Match<T>(
+    some: x => DoSomethingWithTheValueAndReturnT(x),
+    none: () => SignalThatAValueIsMissingAndReturnT());`
 
 This forces you to handle both situations (when a value is present and when not) and avoid corrupt data.
 
