@@ -20,6 +20,7 @@ Match takes two parameters – some and none.
 Some is the function that will be executed if the option has a value, and none is an action that will be executed when it does not.
 
 It looks like this:
+
 `option.Match(
     some: x => DoSomethingWithTheValue(x),
     none: () => SignalThatAValueIsMissing());
