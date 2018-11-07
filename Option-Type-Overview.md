@@ -35,6 +35,5 @@ This forces you to handle both situations (when a value is present and when not)
 
 ASP.NET controller example:
 
-`public IActionResult Get(int personId) =>`
-
-    `GetPerson(personId).Match<IActionResult>(Ok, NotFound); // Taking advantage of method groups`
+`public IActionResult Get(int personId) =>
+    GetPerson(personId).Match<IActionResult>(Ok, NotFound); // Taking advantage of method groups`
